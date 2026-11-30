@@ -1,0 +1,100 @@
+#include <stdio.h>
+#include <string.h>
+#include <stdlib.h>
+#include <stdbool.h>
+#include <locale.h>	
+
+
+ void cadastro_inicial(char nome[], char senha[]){
+ 	char cpf[30];
+ 	char data_nascimento[12];
+ 	
+ 	//acesso ao nome//
+ 	printf("Digite seu nome:\n");
+ 	fgets(nome,30,stdin); 
+ 	fflush(stdin);
+	nome[strcspn(nome, "\n")] = '\0'; 
+
+ 	//acesso a senha//
+ 	printf("\nDigite sua senha:\n");
+	fgets(senha,30,stdin);
+	fflush(stdin); 
+	senha[strcspn(senha, "\n")] = '\0'; 
+	
+	//Acesso ao Cpf//
+	printf("\nDigite seu CPF:\n");
+	fgets(cpf,30,stdin); 
+	fflush(stdin);
+	cpf[strcspn(cpf, "\n")] = '\0';
+	
+	//Acesso Data_De_Nascimento//
+	printf("\nDigite sua data de nascimento dd/mm/aa:\n");
+	fgets(data_nascimento,12,stdin);
+	fflush(stdin);
+	data_nascimento[strcspn(data_nascimento, "\n")] = '\0';
+ 			//Finalização do login_inicial//
+ 			
+ 	system("pause");//Avisa antes de limpar//
+ 	system("cls");//limpa tela//
+ 	printf("Cadastro feito com sucesso!! %s\n", nome);
+ }
+ void login_inicio(char nome[], char senha[]){
+ 	char nome_digitado[30];
+ 	char senha_digitada[30];
+ 	bool acesso = false;
+ 		
+ 	
+ 	do{	
+ 		//acesso ao login//
+ 		printf("Digite seu nome:\n");
+	 	fgets(nome_digitado,30,stdin); 
+		nome_digitado[strcspn(nome_digitado, "\n")] = '\0'; 
+
+	 	//acesso a senha//
+	 	printf("\nDigite sua senha:\n");
+		fgets(senha_digitada,30,stdin);
+		senha_digitada[strcspn(senha_digitada, "\n")] = '\0'; 
+ 		
+ 		if(strcmp(nome_digitado,nome) == 0 && strcmp(senha_digitada,senha) == 0) {
+ 			printf("Login realizado, Aproveite a Lanchonete!!");
+ 			acesso = true;
+		 }else {
+		 	 printf("\nNome ou senha incorretos! Tente novamente.\n");
+		 }
+ 			printf("Qualidade, economia e variedade em um só lugar! Aqui você encontra tudo o que precisa por preços que cabem no seu bolso.\n\n");
+
+	 }while(!acesso);
+ }
+ void opcao_tabela(){
+ 	 int inicio;
+ 	 
+ 	 
+ 	 printf("[1]Tabela lanches/Comida\n");
+ 	 printf("[2]Tabela bebidas\n");
+ 	 scanf("%d", &inicio);
+	
+ }
+ void opcao_i(){
+ 	printf("Esquina do Sabor, escolha uma das opções abaixo.\n\n");
+	printf("Tabela de Comidas\n\n");
+	printf("==============Esquina do Sabor==============\n");
+	printf("[1]Salgados\n");
+	printf("[2]Hambúrgueres\n");
+	printf("[3]Cachorro-Quente\n");
+	printf("[4]Snaduíches\n");
+	printf("[5]Porções\n");
+ 	printf("==============Esquina do Sabor==============\n");
+ }
+ 
+ 
+ int main(){
+ 	setlocale(LC_ALL,"Portuguese");
+    char nome[30];
+    char senha[30];
+    
+	opcao_comeco();
+    //cadastro_inicial(nome, senha);
+    //login_inicio(nome, senha);
+
+    return 0;
+}
