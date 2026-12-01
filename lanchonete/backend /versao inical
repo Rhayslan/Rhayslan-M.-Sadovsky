@@ -65,34 +65,90 @@
 
 	 }while(!acesso);
  }
- void opcao_tabela(){
- 	 int inicio;
- 	 
- 	 
- 	 printf("[1]Tabela lanches/Comida\n");
- 	 printf("[2]Tabela bebidas\n");
- 	 scanf("%d", &inicio);
-	
- }
- void opcao_i(){
- 	printf("Esquina do Sabor, escolha uma das opções abaixo.\n\n");
-	printf("Tabela de Comidas\n\n");
-	printf("==============Esquina do Sabor==============\n");
-	printf("[1]Salgados\n");
-	printf("[2]Hambúrgueres\n");
-	printf("[3]Cachorro-Quente\n");
-	printf("[4]Snaduíches\n");
-	printf("[5]Porções\n");
- 	printf("==============Esquina do Sabor==============\n");
+ void mostrar_salgados_fritos() {
+    const char *fritos[] = {
+        "Coxinha de frango",
+        "Coxinha de frango com catupiry",
+        "Bolinha de queijo",
+        "Risole de presunto e queijo",
+        "Risole de carne",
+        "Quibe frito",
+        "Enroladinho de salsicha",
+        "Croquete de carne",
+        "Pastel de carne",
+        "Pastel de queijo"
+    };
+    int total = sizeof(fritos) / sizeof(fritos[0]);
+    
+    	printf("============Tabela de Salgados fritos============\n");
+    	for(int i=0;i<total; i++){
+    		printf("[%d]%s\n", i, fritos[i]);
+		}
+    	printf("============Tabela de Salgados fritos============\n");
+    }
+ void mostrar_salgados_assados(){
+ 	const char *assados[] = {
+ 		"Esfiha de carne",
+		"Esfiha de frango",
+		"Empada de frango",
+		"Empada de palmito",
+		"Enroladinho de presunto e queijo",
+		"Pão de queijo",
+		"Mini pizza",
+		"Pastel de forno",
+	 };
+	 int total = sizeof(assados) / sizeof(assados[0]);
+	 
+	 printf("============Tabela de Salgados Assados============\n");
+    	for(int i=0;i<total; i++){
+    		printf("[%d]%s\n", i + 1, assados[i]);
+		}
+    	printf("============Tabela de Salgados Assados============\n");
+    }
+ void mostrar_bebidas(){
+ 	const char *bebidas[] = {
+	 	
+	 }
  }
  
+void opcao_tabela() {
+    int opc_principal;
+
+    do {
+        system("cls");
+        printf("[1]Tabela Salgados fritos\n");
+        printf("[2]Tabela Salgados assados\n");
+        printf("[3]Tabela bebidas\n");
+        printf("[0]Sair\n");
+
+        if (scanf("%d", &opc_principal) != 1) {
+            while (getchar() != '\n');
+            opc_principal = -1;
+        }
+
+        system("cls");
+
+        switch (opc_principal) {
+            case 1: mostrar_salgados_fritos();  break;
+            case 2: mostrar_salgados_assados(); break;
+            //case 3: mostrar_bebidas();          break;
+            case 0: printf("Saindo...\n");      break;
+            default: printf("Opção inválida!\n");
+        }
+
+        if (opc_principal != 0) {
+            system("pause");
+        }
+
+    } while (opc_principal != 0);
+}
  
  int main(){
  	setlocale(LC_ALL,"Portuguese");
     char nome[30];
     char senha[30];
     
-	opcao_comeco();
+    opcao_tabela();
     //cadastro_inicial(nome, senha);
     //login_inicio(nome, senha);
 
