@@ -2,70 +2,70 @@
 #include <string.h>
 #include <stdlib.h>
 #include <stdbool.h>
-#include <locale.h>	
+#include <locale.h>
 
+/* ===================== CADASTRO E LOGIN ===================== */
 
- void cadastro_inicial(char nome[], char senha[]){
- 	char cpf[30];
- 	char data_nascimento[12];
- 	
- 	//acesso ao nome//
- 	printf("Digite seu nome:\n");
- 	fgets(nome,30,stdin); 
- 	fflush(stdin);
-	nome[strcspn(nome, "\n")] = '\0'; 
+void cadastro_inicial(char nome[], char senha[]) {
+    char cpf[30];
+    char data_nascimento[12];
 
- 	//acesso a senha//
- 	printf("\nDigite sua senha:\n");
-	fgets(senha,30,stdin);
-	fflush(stdin); 
-	senha[strcspn(senha, "\n")] = '\0'; 
-	
-	//Acesso ao Cpf//
-	printf("\nDigite seu CPF:\n");
-	fgets(cpf,30,stdin); 
-	fflush(stdin);
-	cpf[strcspn(cpf, "\n")] = '\0';
-	
-	//Acesso Data_De_Nascimento//
-	printf("\nDigite sua data de nascimento dd/mm/aa:\n");
-	fgets(data_nascimento,12,stdin);
-	fflush(stdin);
-	data_nascimento[strcspn(data_nascimento, "\n")] = '\0';
- 			//Finalização do login_inicial//
- 			
- 	system("pause");//Avisa antes de limpar//
- 	system("cls");//limpa tela//
- 	printf("Cadastro feito com sucesso!! %s\n", nome);
- }
- void login_inicio(char nome[], char senha[]){
- 	char nome_digitado[30];
- 	char senha_digitada[30];
- 	bool acesso = false;
- 		
- 	
- 	do{	
- 		//acesso ao login//
- 		printf("Digite seu nome:\n");
-	 	fgets(nome_digitado,30,stdin); 
-		nome_digitado[strcspn(nome_digitado, "\n")] = '\0'; 
+    // acesso ao nome //
+    printf("Digite seu nome:\n");
+    fgets(nome, 30, stdin);
+    nome[strcspn(nome, "\n")] = '\0';
 
-	 	//acesso a senha//
-	 	printf("\nDigite sua senha:\n");
-		fgets(senha_digitada,30,stdin);
-		senha_digitada[strcspn(senha_digitada, "\n")] = '\0'; 
- 		
- 		if(strcmp(nome_digitado,nome) == 0 && strcmp(senha_digitada,senha) == 0) {
- 			printf("Login realizado, Aproveite a Lanchonete!!");
- 			acesso = true;
-		 }else {
-		 	 printf("\nNome ou senha incorretos! Tente novamente.\n");
-		 }
- 			printf("Qualidade, economia e variedade em um só lugar! Aqui você encontra tudo o que precisa por preços que cabem no seu bolso.\n\n");
+    // acesso a senha //
+    printf("\nDigite sua senha:\n");
+    fgets(senha, 30, stdin);
+    senha[strcspn(senha, "\n")] = '\0';
 
-	 }while(!acesso);
- }
- void mostrar_salgados_fritos() {
+    // acesso ao CPF //
+    printf("\nDigite seu CPF:\n");
+    fgets(cpf, 30, stdin);
+    cpf[strcspn(cpf, "\n")] = '\0';
+
+    // acesso a data de nascimento //
+    printf("\nDigite sua data de nascimento dd/mm/aa:\n");
+    fgets(data_nascimento, 12, stdin);
+    data_nascimento[strcspn(data_nascimento, "\n")] = '\0';
+
+    // finalização do cadastro //
+    system("pause");   // avisa antes de limpar
+    system("cls");     // limpa tela
+    printf("Cadastro feito com sucesso!! %s\n", nome);
+}
+
+void login_inicio(char nome[], char senha[]) {
+    char nome_digitado[30];
+    char senha_digitada[30];
+    bool acesso = false;
+
+    do {
+        // acesso ao login //
+        printf("Digite seu nome:\n");
+        fgets(nome_digitado, 30, stdin);
+        nome_digitado[strcspn(nome_digitado, "\n")] = '\0';
+
+        // acesso a senha //
+        printf("\nDigite sua senha:\n");
+        fgets(senha_digitada, 30, stdin);
+        senha_digitada[strcspn(senha_digitada, "\n")] = '\0';
+
+        if (strcmp(nome_digitado, nome) == 0 && strcmp(senha_digitada, senha) == 0) {
+            printf("Login realizado, Aproveite a Lanchonete!!\n");
+            acesso = true;
+        } else {
+            printf("\nNome ou senha incorretos! Tente novamente.\n");
+        }
+        printf("Qualidade, economia e variedade em um só lugar! Aqui você encontra tudo o que precisa por preços que cabem no seu bolso.\n\n");
+
+    } while (!acesso);
+}
+
+/* ===================== SALGADOS ===================== */
+
+void mostrar_salgados_fritos() {
     const char *fritos[] = {
         "Coxinha de frango",
         "Coxinha de frango com catupiry",
@@ -79,38 +79,237 @@
         "Pastel de queijo"
     };
     int total = sizeof(fritos) / sizeof(fritos[0]);
-    
-    	printf("============Tabela de Salgados fritos============\n");
-    	for(int i=0;i<total; i++){
-    		printf("[%d]%s\n", i, fritos[i]);
-		}
-    	printf("============Tabela de Salgados fritos============\n");
+
+    printf("============Tabela de Salgados fritos============\n");
+    for (int i = 0; i < total; i++) {
+        printf("[%d]%s\n", i + 1, fritos[i]);
     }
- void mostrar_salgados_assados(){
- 	const char *assados[] = {
- 		"Esfiha de carne",
-		"Esfiha de frango",
-		"Empada de frango",
-		"Empada de palmito",
-		"Enroladinho de presunto e queijo",
-		"Pão de queijo",
-		"Mini pizza",
-		"Pastel de forno",
-	 };
-	 int total = sizeof(assados) / sizeof(assados[0]);
-	 
-	 printf("============Tabela de Salgados Assados============\n");
-    	for(int i=0;i<total; i++){
-    		printf("[%d]%s\n", i + 1, assados[i]);
-		}
-    	printf("============Tabela de Salgados Assados============\n");
+    printf("============Tabela de Salgados fritos============\n");
+}
+
+void mostrar_salgados_assados() {
+    const char *assados[] = {
+        "Esfiha de carne",
+        "Esfiha de frango",
+        "Empada de frango",
+        "Empada de palmito",
+        "Enroladinho de presunto e queijo",
+        "Pão de queijo",
+        "Mini pizza",
+        "Pastel de forno"
+    };
+    int total = sizeof(assados) / sizeof(assados[0]);
+
+    printf("============Tabela de Salgados Assados============\n");
+    for (int i = 0; i < total; i++) {
+        printf("[%d]%s\n", i + 1, assados[i]);
     }
- void mostrar_bebidas(){
- 	const char *bebidas[] = {
-	 	
-	 }
- }
- 
+    printf("============Tabela de Salgados Assados============\n");
+}
+
+/* ===================== BEBIDAS ===================== */
+
+void mostrar_refrigerantes() {
+    const char *refris[] = {
+        "Coca-Cola", "Coca-Cola Zero", "Pepsi", "Guaraná Antarctica",
+        "Fanta Laranja", "Fanta Uva", "Sprite", "Schweppes"
+    };
+    int total = sizeof(refris) / sizeof(refris[0]);
+    int opc;
+
+    do {
+        system("cls");
+        printf("============Tabela de Refrigerantes============\n");
+        for (int i = 0; i < total; i++) {
+            printf("[%d]%s\n", i + 1, refris[i]);
+        }
+        printf("[0]Voltar\n");
+        printf("===============================================\n");
+
+        if (scanf("%d", &opc) != 1) {
+            while (getchar() != '\n');
+            opc = -1;
+        }
+
+        system("cls");
+
+        switch (opc) {
+            case 1: printf("Coca-Cola: lata 350ml, gelada. O clássico refrigerante de cola, servido bem gelado, ideal para acompanhar lanches e porções.\n"); break;
+            case 2: printf("Coca-Cola Zero: lata 350ml, sem açúcar. Todo o sabor original da Coca-Cola, porém sem açúcar e com zero calorias.\n"); break;
+            case 3: printf("Pepsi: lata 350ml. Refrigerante de cola refrescante com sabor marcante e levemente adocicado.\n"); break;
+            case 4: printf("Guaraná Antarctica: lata 350ml. O autêntico sabor do guaraná brasileiro, leve, doce na medida certa e super refrescante.\n"); break;
+            case 5: printf("Fanta Laranja: lata 350ml. Refrigerante cítrico e vibrante, com o sabor doce e refrescante da laranja.\n"); break;
+            case 6: printf("Fanta Uva: lata 350ml. Refrigerante com sabor intenso e adocicado de uva.\n"); break;
+            case 7: printf("Sprite: lata 350ml. Refrigerante cristalino com toque cítrico de limão, leve e extremamente refrescante.\n"); break;
+            case 8: printf("Schweppes: lata 350ml. Bebida sofisticada com sabor cítrico equilibrado e leve amargor refrescante.\n"); break;
+            case 0: break;
+            default: printf("Opção inválida!\n");
+        }
+
+        if (opc != 0) {
+            system("pause");
+        }
+
+    } while (opc != 0);
+}
+
+void mostrar_sucos() {
+    const char *sucos[] = {
+        "Suco de laranja", "Suco de limão", "Suco de maracujá",
+        "Suco de morango", "Suco de uva", "Suco de abacaxi"
+    };
+    int total = sizeof(sucos) / sizeof(sucos[0]);
+    int opc;
+
+    do {
+        system("cls");
+        printf("============Tabela de Sucos============\n");
+        for (int i = 0; i < total; i++) {
+            printf("[%d]%s\n", i + 1, sucos[i]);
+        }
+        printf("[0]Voltar\n");
+        printf("=======================================\n");
+
+        if (scanf("%d", &opc) != 1) {
+            while (getchar() != '\n');
+            opc = -1;
+        }
+
+        system("cls");
+
+        switch (opc) {
+            case 1: printf("Suco de laranja: 300ml. Fresco, doce e cítrico, rico em vitamina C e feito com laranjas selecionadas.\n"); break;
+            case 2: printf("Suco de limão: 300ml. Cítrico, leve e revigorante, perfeito para refrescar e equilibrar lanches mais encorpados.\n"); break;
+            case 3: printf("Suco de maracujá: 300ml. Sabor tropical marcante e levemente azedinho, ideal para quem busca uma opção refrescante.\n"); break;
+            case 4: printf("Suco de morango: 300ml. Doce, aromático e encorpado, preparado com morangos selecionados.\n"); break;
+            case 5: printf("Suco de uva: 300ml. Encorpado, doce e saboroso, com o gosto intenso da fruta.\n"); break;
+            case 6: printf("Suco de abacaxi: 300ml. Tropical, doce com um leve toque ácido, muito refrescante.\n"); break;
+            case 0: break;
+            default: printf("Opção inválida!\n");
+        }
+
+        if (opc != 0) {
+            system("pause");
+        }
+
+    } while (opc != 0);
+}
+
+void mostrar_bebidas_quentes() {
+    const char *bebidaquente[] = {
+        "Café expresso", "Café com leite", "Cappuccino",
+        "Chocolate quente", "Achocolatado"
+    };
+    int total = sizeof(bebidaquente) / sizeof(bebidaquente[0]);
+    int opc;
+
+    do {
+        system("cls");
+        printf("============Tabela de Bebidas Quentes============\n");
+        for (int i = 0; i < total; i++) {
+            printf("[%d]%s\n", i + 1, bebidaquente[i]);
+        }
+        printf("[0]Voltar\n");
+        printf("=================================================\n");
+
+        if (scanf("%d", &opc) != 1) {
+            while (getchar() != '\n');
+            opc = -1;
+        }
+
+        system("cls");
+
+        switch (opc) {
+            case 1: printf("Café expresso 240ml: Café encorpado, aromático e extraído na hora, com crema aveludada.\n"); break;
+            case 2: printf("Café com leite 240ml: A combinação clássica e equilibrada de café passado ou expresso com leite quente vaporizado.\n"); break;
+            case 3: printf("Cappuccino 240ml: Bebida cremosa preparada com café expresso, leite vaporizado e uma camada generosa de espuma, finalizada com um toque de chocolate ou canela.\n"); break;
+            case 4: printf("Chocolate quente 240ml: Cremoso, aveludado e reconfortante, preparado com leite quente e chocolate de qualidade.\n"); break;
+            case 5: printf("Achocolatado 240ml: Bebida cremosa e saborosa à base de leite e chocolate, servida gelada.\n"); break;
+            case 0: break;
+            default: printf("Opção inválida!\n");
+        }
+
+        if (opc != 0) {
+            system("pause");
+        }
+
+    } while (opc != 0);
+}
+
+void bebidas_complementares() {
+    const char *bebida_complementar[] = {
+        "Água mineral", "Água com gás", "Água de coco", "Chá gelado", "Energético"
+    };
+    int total = sizeof(bebida_complementar) / sizeof(bebida_complementar[0]);
+    int opc;
+
+    do {
+        system("cls");
+        printf("============Tabela de Bebidas Complementares============\n");
+        for (int i = 0; i < total; i++) {
+            printf("[%d]%s\n", i + 1, bebida_complementar[i]);
+        }
+        printf("[0]Voltar\n");
+        printf("========================================================\n");
+
+        if (scanf("%d", &opc) != 1) {
+            while (getchar() != '\n');
+            opc = -1;
+        }
+
+        system("cls");
+
+        switch (opc) {
+            case 1: printf("Água mineral 350ml: Água pura e sem gás, servida gelada para matar a sede com leveza.\n"); break;
+            case 2: printf("Água com gás 350ml: Água mineral gaseificada e refrescante; ótima opção para acompanhar cafés ou pedir com gelo e limão.\n"); break;
+            case 3: printf("Água de coco 350ml: Natural, leve e hidratante, com o sabor suave e adocicado do coco verde.\n"); break;
+            case 4: printf("Chá gelado 150ml: Bebida leve e refrescante à base de chá preto ou mate, servida bem gelada.\n"); break;
+            case 5: printf("Energético: Bebida gaseificada estimulante que garante energia extra e disposição.\n"); break;
+            case 0: break;
+            default: printf("Opção inválida!\n");
+        }
+
+        if (opc != 0) {
+            system("pause");
+        }
+
+    } while (opc != 0);
+}
+
+void menu_bebidas() {
+    int opc;
+
+    do {
+        system("cls");
+        printf("[1]Refrigerantes\n");
+        printf("[2]Sucos\n");
+        printf("[3]Bebidas quentes\n");
+        printf("[4]Bebidas complementares\n");
+        printf("[0]Voltar\n");
+
+        if (scanf("%d", &opc) != 1) {
+            while (getchar() != '\n');
+            opc = -1;
+        }
+
+        system("cls");
+
+        switch (opc) {
+            case 1: mostrar_refrigerantes();   break;
+            case 2: mostrar_sucos();           break;
+            case 3: mostrar_bebidas_quentes(); break;
+            case 4: bebidas_complementares();  break;
+            case 0: break;
+            default:
+                printf("Opção inválida!\n");
+                system("pause");
+        }
+
+    } while (opc != 0);
+}
+
+/* ===================== MENU PRINCIPAL ===================== */
+
 void opcao_tabela() {
     int opc_principal;
 
@@ -131,26 +330,29 @@ void opcao_tabela() {
         switch (opc_principal) {
             case 1: mostrar_salgados_fritos();  break;
             case 2: mostrar_salgados_assados(); break;
-            //case 3: mostrar_bebidas();          break;
+            case 3: menu_bebidas();             break;
             case 0: printf("Saindo...\n");      break;
             default: printf("Opção inválida!\n");
         }
 
-        if (opc_principal != 0) {
+        // bebidas já tem as próprias pausas, então só pausa nos outros casos
+        if (opc_principal != 0 && opc_principal != 3) {
             system("pause");
         }
 
     } while (opc_principal != 0);
 }
- 
- int main(){
- 	setlocale(LC_ALL,"Portuguese");
+
+int main() {
+    setlocale(LC_ALL, "Portuguese");
     char nome[30];
     char senha[30];
+
+	 cadastro_inicial(nome, senha);
+	 login_inicio(nome, senha);
+     opcao_tabela();
+   
     
-    opcao_tabela();
-    //cadastro_inicial(nome, senha);
-    //login_inicio(nome, senha);
 
     return 0;
 }
